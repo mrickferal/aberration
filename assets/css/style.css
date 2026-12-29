@@ -13,10 +13,151 @@
 /* ===================== ALL SCREEN SIZES ===================== */
 /* ============================================================ */
 :root {
-  --black: #000000;
+  --shadow-grey: #282937;
   --white: #ffffff;
+  --sandy-brown: #feac5e;
+  --orchid-mist: #c779d0;
+  --strong-cyan: #4bc0c8;
+  --malachite: #42db75;
 }
 
 body {
   margin: 0;
+  font-size: 16px;
+  font-family: "Righteous";
+  text-align: left;
+  background-color: var(--shadow-grey);
+  color: var(--white);
+}
+
+/* ============================================================ */
+/* ============== MOBILE WITH SMALL SCREEN SIZE =============== */
+/* ============================================================ */
+@media screen and (min-width: 320px) {
+  .wrapper {
+    display: flex;
+    flex-flow: column nowrap;
+    justify-content: center;
+    align-items: center;
+    height: 80vh;
+    overflow: hidden;
+  }
+
+  .box {
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.23, 1.83, 0.42, 1.19);
+  }
+
+  .box:hover {
+    transform: scale(1.2);
+  }
+
+  .box__circle {
+    width: 10em;
+    height: 10em;
+    border-radius: 50%;
+    animation: 1s linear infinite alternate boxMagic,
+      4s linear infinite spinning;
+    padding: 15% 0 0 0;
+  }
+
+  @keyframes boxMagic {
+    from {
+      box-shadow: 0 0 0 var(--sandy-brown), 0 0 0 var(--orchid-mist),
+        0 0 0 var(--strong-cyan), 0 0 0 var(--malachite);
+    }
+    to {
+      box-shadow: 0 -0.625em 0 var(--sandy-brown),
+        -0.625em 0 0 var(--orchid-mist), 0 0.625em 0 var(--strong-cyan),
+        0.625em 0 0 var(--malachite);
+    }
+  }
+
+  @keyframes spinning {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .box__text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 1em;
+    text-transform: uppercase;
+    letter-spacing: 0.18em;
+  }
+}
+
+/* ============================================================ */
+/* ============== MOBILE WITH MEDIUM SCREEN SIZE ============== */
+/* ============================================================ */
+@media screen and (min-width: 390px) {
+  .square {
+    width: 20em;
+    height: 20em;
+  }
+}
+
+/* ============================================================ */
+/* =============== MOBILE WITH LARGE SCREEN SIZE ============== */
+/* ============================================================ */
+@media screen and (min-width: 428px) {
+  .square {
+    width: 22em;
+    height: 22em;
+  }
+
+  .box__circle {
+    width: 12.5em;
+    height: 12.5em;
+  }
+
+  .box__text {
+    font-size: 1.25em;
+  }
+}
+
+/* ============================================================ */
+/* ========================== TABLET ========================== */
+/* ============================================================ */
+@media screen and (min-width: 768px) {
+  .square {
+    width: 20em;
+    height: 20em;
+  }
+
+  .box__circle {
+    width: 18em;
+    height: 18em;
+  }
+
+  .box__text {
+    font-size: 2em;
+  }
+}
+
+/* ============================================================ */
+/* ========================== DESKTOP ========================= */
+/* ============================================================ */
+@media screen and (min-width: 992px) {
+  .square {
+    width: 40em;
+    height: 40em;
+  }
+
+  .box__circle {
+    width: 20em;
+    height: 20em;
+  }
+
+  .box__text {
+    font-size: 2.25em;
+  }
 }
